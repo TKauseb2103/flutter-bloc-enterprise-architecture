@@ -1,0 +1,90 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        // Development Environment Configurations
+        {
+            "name": "Debug Dev",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_dev.dart",
+            "args": [
+                "--dart-define=ENVIRONMENT=dev",
+                "--flavor=dev"
+            ],
+            "flutterMode": "debug"
+        },
+        {
+            "name": "Release Dev",
+            "request": "launch", 
+            "type": "dart",
+            "program": "lib/main_dev.dart",
+            "args": [
+                "--dart-define=ENVIRONMENT=dev",
+                "--flavor=dev"
+            ],
+            "flutterMode": "release"
+        },
+        
+        // Staging Environment Configurations
+        {
+            "name": "Debug Staging",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_staging.dart",
+            "args": [
+                "--dart-define=ENVIRONMENT=staging",
+                "--flavor=staging"
+            ],
+            "flutterMode": "debug"
+        },
+        {
+            "name": "Release Staging",
+            "request": "launch",
+            "type": "dart", 
+            "program": "lib/main_staging.dart",
+            "args": [
+                "--dart-define=ENVIRONMENT=staging",
+                "--flavor=staging"
+            ],
+            "flutterMode": "release"
+        },
+
+        // Production Environment Configurations
+        {
+            "name": "Debug Prod",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_prod.dart",
+            "args": [
+                "--dart-define=ENVIRONMENT=production",
+                "--flavor=production"
+            ],
+            "flutterMode": "debug"
+        },
+        {
+            "name": "Release Prod",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_prod.dart", 
+            "args": [
+                "--dart-define=ENVIRONMENT=production",
+                "--flavor=production"
+            ],
+            "flutterMode": "release"
+        },
+
+        // Legacy configurations (for backward compatibility)
+        {
+            "name": "Flutter (Default)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart"
+        },
+        {
+            "name": "Flutter (Profile Mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        }
+    ]
+}

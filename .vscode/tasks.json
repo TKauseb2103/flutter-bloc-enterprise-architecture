@@ -1,0 +1,166 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        // Development Environment Tasks
+        {
+            "label": "🛠️ Build Debug Dev",
+            "type": "shell",
+            "command": "flutter",
+            "args": [
+                "build",
+                "apk",
+                "--debug",
+                "-t", "lib/main_dev.dart",
+                "--flavor", "dev",
+                "--dart-define=ENVIRONMENT=dev"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "🚀 Build Release Dev", 
+            "type": "shell",
+            "command": "flutter",
+            "args": [
+                "build",
+                "apk",
+                "--release",
+                "-t", "lib/main_dev.dart",
+                "--flavor", "dev",
+                "--dart-define=ENVIRONMENT=dev"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+
+        // Staging Environment Tasks
+        {
+            "label": "🔄 Build Debug Staging",
+            "type": "shell", 
+            "command": "flutter",
+            "args": [
+                "build",
+                "apk",
+                "--debug",
+                "-t", "lib/main_staging.dart", 
+                "--flavor", "staging",
+                "--dart-define=ENVIRONMENT=staging"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "🔄 Build Release Staging",
+            "type": "shell",
+            "command": "flutter", 
+            "args": [
+                "build",
+                "apk",
+                "--release",
+                "-t", "lib/main_staging.dart",
+                "--flavor", "staging", 
+                "--dart-define=ENVIRONMENT=staging"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+
+        // Production Environment Tasks
+        {
+            "label": "🏭 Build Debug Prod",
+            "type": "shell",
+            "command": "flutter",
+            "args": [
+                "build", 
+                "apk",
+                "--debug",
+                "-t", "lib/main_prod.dart",
+                "--flavor", "production",
+                "--dart-define=ENVIRONMENT=production"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "🏭 Build Release Prod",
+            "type": "shell",
+            "command": "flutter",
+            "args": [
+                "build",
+                "apk", 
+                "--release",
+                "-t", "lib/main_prod.dart",
+                "--flavor", "production",
+                "--dart-define=ENVIRONMENT=production"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+
+        // Quick Tasks
+        {
+            "label": "🧹 Clean Project",
+            "type": "shell",
+            "command": "flutter",
+            "args": ["clean"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "📦 Get Dependencies",
+            "type": "shell",
+            "command": "flutter",
+            "args": ["pub", "get"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+} 

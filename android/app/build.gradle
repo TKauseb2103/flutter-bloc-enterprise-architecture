@@ -1,0 +1,114 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+android {
+    namespace "com.pixelzlab.bloc_clean_coding"
+    compileSdk flutter.compileSdkVersion
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        applicationId "com.pixelzlab.bloc_clean_coding"
+        minSdkVersion flutter.minSdkVersion
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // Disable flavors for now - use simple configuration
+    // flavorDimensions "environment"
+    // productFlavors {
+    //     dev {
+    //         dimension "environment"
+    //         applicationIdSuffix ".dev"
+    //         versionNameSuffix "-dev"
+    //         resValue "string", "app_name", "Flutter Clean DEV"
+    //         buildConfigField "String", "ENVIRONMENT", '"dev"'
+    //         buildConfigField "String", "BASE_URL", '"https://dev-api.pixelzlab.com"'
+    //     }
+    //     
+    //     staging {
+    //         dimension "environment"
+    //         applicationIdSuffix ".staging"
+    //         versionNameSuffix "-staging"
+    //         resValue "string", "app_name", "Flutter Clean STAGING"
+    //         buildConfigField "String", "ENVIRONMENT", '"staging"'
+    //         buildConfigField "String", "BASE_URL", '"https://staging-api.pixelzlab.com"'
+    //     }
+    //     
+    //     production {
+    //         dimension "environment"
+    //         resValue "string", "app_name", "Flutter Clean Coding"
+    //         buildConfigField "String", "ENVIRONMENT", '"production"'
+    //         buildConfigField "String", "BASE_URL", '"https://api.pixelzlab.com"'
+    //     }
+    // }
+
+    // Temporarily removed product flavors for simplified build
+    // flavorDimensions "app"
+    // productFlavors {
+    //     dev {
+    //         dimension "app"
+    //         resValue "string", "app_name", "Dev Flavour Test"
+    //         versionNameSuffix "-dev"
+    //         applicationId 'com.example.bloc_clean_coding'
+    //     }
+    //
+    //     production {
+    //         dimension "app"
+    //         resValue "string", "app_name", "Flavour Test"
+    //         applicationId "com.example.bloc_clean_coding"
+    //     }
+    // }
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {}
