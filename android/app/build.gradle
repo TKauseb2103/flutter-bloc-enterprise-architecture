@@ -23,7 +23,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "com.pixelzlab.bloc_clean_coding"
+    namespace "com.example.flutter_bloc_enterprise_architecture"
     compileSdk flutter.compileSdkVersion
     ndkVersion flutter.ndkVersion
 
@@ -45,7 +45,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.pixelzlab.bloc_clean_coding"
+        applicationId "com.example.flutter_bloc_enterprise_architecture"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()

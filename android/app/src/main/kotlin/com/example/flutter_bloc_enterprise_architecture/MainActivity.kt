@@ -1,4 +1,4 @@
-package com.example.bloc_clean_coding
+package com.example.flutter_bloc_enterprise_architecture
 
 import io.flutter.embedding.android.FlutterActivity
 
